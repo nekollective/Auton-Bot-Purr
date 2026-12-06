@@ -6,13 +6,14 @@
 #include "autonSelector.h"
 #include "controlSelector.h"
 #include <cmath>
-
 /**
  * A callback function for LLEMU's center button.
  *
  * When this callback is fired, it will toggle line 2 of the LCD text between
  * "I was pressed!" and nothing.
  */
+
+uint32_t lastDisplayUpdate = 0;
 void on_center_button() {
 	static bool pressed = false;
 	pressed = !pressed;
@@ -30,10 +31,15 @@ void on_center_button() {
  * to keep execution time for this mode under a few seconds.
  */
 // initialize function. Runs on program startup
+
+
 void initialize() {
-    pros::lcd::initialize(); // initialize brain screen
+    pros::lcd::initialize();
 	pros::lcd::print(3, "CALIBRATING");
-    chassis.calibrate(); // calibrate sensors
+    chassis.calibrate();
+	pros::delay(5000);
+	pros::lcd::clear_line(3);
+	displayControlsSelector();
 }
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -65,14 +71,13 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-		uint32_t lastDisplayUpdate = 0;
 		if (pros::millis() - lastDisplayUpdate >= 200) {
 			lastDisplayUpdate = pros::millis();
 			lemlib::Pose pose = chassis.getPose();
 			pros::lcd::print(0, "X:%.1f Y:%.1f", pose.x, pose.y);
 			pros::lcd::print(1, "Theta:%.1f", pose.theta);
-			pros::lcd::print(3, "Selected auton: %d", getSelectedAuton());
-		}	
+			pros::lcd::print(7, "Auton: %s", getSelectedAutonName());
+		}
 
 	switch (getSelectedAuton()) {
 		case 0:
@@ -96,6 +101,9 @@ void autonomous() {
 		case 6:
 			skills();
 			break;
+		case 7:
+			skillsPinAuton();
+			break;
 		default:
 			pros::lcd::print(3, "Error: Ongeldige auton selectie");
 			break;
@@ -103,7 +111,6 @@ void autonomous() {
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
-uint32_t lastDisplayUpdate = 0;
 
 
 void warre(){
@@ -115,9 +122,8 @@ void warre(){
 		lemlib::Pose pose = chassis.getPose();
 		pros::lcd::print(0, "X:%.1f Y:%.1f", pose.x, pose.y);
 		pros::lcd::print(1, "Theta:%.1f", pose.theta);
-		pros::lcd::print(3, "Driver: Warre");
-		pros::lcd::print(4, "Selected auton: %d", getSelectedAuton());
-	}	
+		pros::lcd::print(7, "Driver: Warre | Auton: %s", getSelectedAutonName());
+	}
 
 	// move the robot
 	chassis.arcade(throttle, turn);
@@ -171,25 +177,24 @@ void toon(){
 		lemlib::Pose pose = chassis.getPose();
 		pros::lcd::print(0, "X:%.1f Y:%.1f", pose.x, pose.y);
 		pros::lcd::print(1, "Theta:%.1f", pose.theta);
-		pros::lcd::print(3, "Driver: Toon");
-		pros::lcd::print(4, "Selected auton: %d", getSelectedAuton());
-	}	
+		pros::lcd::print(7, "Driver: Toon | Auton: %s", getSelectedAutonName());
+	}
 
 	// move the robot
 	chassis.tank(left, right);
 	pros::delay(20);
 
 	// INTAKE //
-	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) && !KlemToggle1.is_extended()) {
+	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) && !KlemToggle1.is_extended()) {
 		IntakeV.move_velocity(-600);
 		Klem.move_velocity(-600);
-	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) && !KlemToggle1.is_extended()) {
+	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) && !KlemToggle1.is_extended()) {
 		IntakeV.move_velocity(600);
 		Klem.move_velocity(600);
-	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
 		Klem.move_velocity(-600);
 		IntakeV.move_velocity(0);
-	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
 		Klem.move_velocity(600);
 		IntakeV.move_velocity(0);
 	} else {
@@ -232,6 +237,14 @@ void toon(){
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-		pros::lcd::clear_line(3);
-		testAuton();
+	while (true) {
+		if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
+			autonomous();
+		}
+		if (getSelectedControls() == 0) {
+			toon();
+		} else if (getSelectedControls() == 1) {
+			warre();
+		}
 	}
+}

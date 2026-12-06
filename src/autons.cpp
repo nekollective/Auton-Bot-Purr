@@ -2,10 +2,16 @@
 #include "main.h"
 #include "api.h"
 
-void testAuton() {
+
+
+void driveTestAuton() {
   chassis.setPose(0, 0, 0);
-  chassis.moveToPose(0,20, 0, 1000);
-  }
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 120}, false);
+}
 
 void printTemp() {
     while (true) {
@@ -19,6 +25,37 @@ void printTemp() {
     pros::delay(500);
     }
 }
+
+
+void skillsPinAuton() {
+  chassis.setPose(0, 0, 0);
+
+  // 1: lift the pin up
+  KlemToggle1.extend();
+  pros::delay(500);
+
+  // 2: intake the pin
+  IntakeV.move_velocity(-600);
+  Klem.move_velocity(-600);
+  pros::delay(1000);
+  IntakeV.move_velocity(0);
+  Klem.move_velocity(0);
+
+  // 3: drive backwards 10 inches
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false}, false);
+
+  // 4: outtake the pin
+  IntakeV.move_velocity(600);
+  Klem.move_velocity(600);
+  pros::delay(800);
+  IntakeV.move_velocity(0);
+  Klem.move_velocity(0);
+}
+
+void testAuton() {
+  driveTestAuton();
+}
+
 
 void redNear() {
   chassis.setPose(0, 0, 0);

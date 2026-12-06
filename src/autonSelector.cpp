@@ -11,12 +11,18 @@ const char* autonNames[] = {
     "Red Far",
     "Blue Near",
     "Blue Far",
-    "Skills"
+    "Skills",
+    "Skills Pin Test"
 };
 const int autonCount = sizeof(autonNames) / sizeof(autonNames[0]);
 
+
 int getSelectedAuton() {
     return selectedAuton;
+}
+
+const char* getSelectedAutonName() {
+    return autonNames[selectedAuton];
 }
 
 void displayAutonSelector(){

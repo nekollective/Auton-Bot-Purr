@@ -9,5 +9,7 @@ void redFar();
 void blueNear();   
 void blueFar();
 void skills();
+void driveTestAuton();
+void skillsPinAuton();
 
 #endif

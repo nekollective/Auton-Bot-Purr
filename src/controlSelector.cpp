@@ -15,7 +15,6 @@ bool areControlsConfirmed() {
 }
 
 void displayControlsSelector(){
-    pros::lcd::initialize();
     pros::lcd::set_text(3, "Selecteer Bestuurder:");
     pros::lcd::set_text(4, "[LINKS] Toon | [RECHTS] Warre");
     pros::lcd::set_text(5, "[MIDDEN] Bevestigen");
@@ -26,10 +25,14 @@ void displayControlsSelector(){
         pros::lcd::set_text(6, "Geselecteerd: Toon ");
     });
 
-    // Middenknop = Bevestigen
+    // Middenknop = Bevestigen en auton-selectie openen
     pros::lcd::register_btn1_cb([]() {
         controlsConfirmed = true;
-        pros::lcd::set_text(6, "Bestuurder bevestigd!");
+        pros::lcd::clear_line(3);
+        pros::lcd::clear_line(4);
+        pros::lcd::clear_line(5);
+        pros::lcd::clear_line(6);
+        displayAutonSelector();
     });
 
     // Rechterknop = Warre
@@ -37,13 +40,4 @@ void displayControlsSelector(){
         selectedControls = 1;
         pros::lcd::set_text(6, "Geselecteerd: Warre ");
     });
-
-    if (controlsConfirmed) {
-        pros::delay(20);
-        pros::lcd::clear_line(3);
-        pros::lcd::clear_line(4);
-        pros::lcd::clear_line(5);
-        pros::lcd::clear_line(6);
-        displayAutonSelector();
-    }
 }
