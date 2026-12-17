@@ -6,11 +6,11 @@
 
 void driveTestAuton() {
   chassis.setPose(0, 0, 0);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 120}, false);
-  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 120}, false);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 120}, false);
-  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 120}, false);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127., .minspeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
 }
 
 void printTemp() {
@@ -53,28 +53,26 @@ void skillsPinAuton() {
 }
 
 void testAuton() {
-  driveTestAuton();
+  chassis.setPose(0, 0, 0);
+  
 }
 
 
 void redNear() {
   chassis.setPose(0, 0, 0);
- // ---- 1: hit the yellow bar twice (the robot starts with its front against the bar) ----
-  for (int i = 0; i < 2; i++) {
-    chassis.tank(-90, -90, true);  // back off from the bar
-    pros::delay(250);
-    chassis.tank(127, 127, true);  // ram it at full power
-    pros::delay(450);
-
-  chassis.tank(0, 0, true);
-  chassis.setPose(0, 0, 0);  // pressed against the bar again = back at the start, so fix the odometry
+ // 1: hit the yellow bar twice (the robot starts with its front against the bar)
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127., .minspeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
   }
-  /* ---- 2: to the red goal ----
+  /*  2: to the red goal 
   chassis.moveToPose(11.4, 9.9, 49, 2000);
   chassis.waitUntilDone();
   // (place a piece here later)
  
-  // ---- 3: to the yellow peg on the right, then back to the goal ----
+  //  3: to the yellow peg on the right, then back to the goal 
   chassis.moveToPose(15.8, 31.0, 12, 2000);
   chassis.waitUntilDone();
   // (pick up a piece here later)
@@ -83,7 +81,7 @@ void redNear() {
   chassis.waitUntilDone();
   // (place a piece here later)
  
-  // ---- 4: to the yellow peg below, then back to the goal ----
+  //  4: to the yellow peg below, then back to the goal 
   chassis.moveToPose(33.4, 17.5, 108, 2000);
   chassis.waitUntilDone();
   // (pick up a piece here later)
@@ -92,7 +90,7 @@ void redNear() {
   chassis.waitUntilDone();
    (place a piece here later)
 
-  // ---- 5: to the red zone in the bottom-left corner ----
+  //  5: to the red zone in the bottom-left corner 
   chassis.moveToPose(48.0, 1.0, 124, 2000);
   chassis.waitUntilDone(); */
 }
