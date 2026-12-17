@@ -4,10 +4,6 @@
 #include "pros/motor_group.hpp"
 #include "lemlib/api.hpp"
 
-extern pros::Motor L1;
-extern pros::Motor L2;
-extern pros::Motor R1;
-extern pros::Motor R2;
 //DRIVETRAIN
 extern pros::MotorGroup left_motor_group;
 extern pros::MotorGroup right_motor_group;
@@ -22,7 +18,7 @@ extern pros::Motor Roller;
 
 // SENSORS
 extern pros::Imu imu;
-extern pros::Rotation klem;
+extern pros::Rotation klem_rotation;
 extern pros::Rotation horizontal_encoder;
 extern pros::Rotation vertical_encoder;
 extern lemlib::TrackingWheel horizontal_tracking_wheel;

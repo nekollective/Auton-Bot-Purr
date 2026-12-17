@@ -1,30 +1,44 @@
 #include "main.h"
 #include "robotConfig.h"
-#include "klem.h"
+#include "klemOrientation.h"
+#include <algorithm>
 #include <cmath>
 
+// Absolute klem positions in DEGREES (rotation sensor).
+// Each B press goes to the next one: 0 -> 350 -> 645 -> 0 -> ...
+static const double klemPositions[] = {380.0, 635.0, 10.0};
+static const double klemTolerance   = 2.0;    // degrees, must be well above the sensor's ~0.09 deg resolution
+static const double klemKp          = 0.5;    // rpm per degree of error
+static const double klemMaxVelocity = 200.0;  // rpm
+static const double klemMinVelocity = 5.0;    // rpm, only used while outside the tolerance
+static int    klemIndex  = 0;
+static double klemTarget = 0.0;
+
 void klemReset() {
-	klem.reset_position();
+    klem_rotation.reset_position();
+    Klem.set_brake_mode(pros::MotorBrake::hold);
+    klemIndex  = 0;
+    klemTarget = 0.0;
 }
 
 void klemTick(bool bPressed) {
-	// Steps in sensor units: 0 -> 330 (forward), 330 -> 685 "325" (forward), 685 -> 0 (reverse)
-	static const double steps[] = {330.0, 355.0, -685.0};
-	static int index = 0;
-	static double target = 0.0;
+    if (bPressed) {
+        klemTarget = klemPositions[klemIndex];
+        klemIndex  = (klemIndex + 1) % 3;
+    }
 
-	if (bPressed) {
-		target += steps[index];
-		index = (index + 1) % 3;
-	}
+    int32_t raw = klem_rotation.get_position();   // centidegrees
+    if (raw == PROS_ERR) {                        // sensor unplugged: don't drive blind
+        Klem.move_velocity(0);
+        return;
+    }
 
-	double error = target - klem.get_position();
-	if (std::fabs(error) > 2) {
-		int v = error * 8;
-		if (v > 600) v = 600;
-		if (v < -600) v = -600;
-		Klem.move_velocity(v);
-	} else {
-		Klem.move_velocity(0);
-	}
+    double error = klemTarget - raw / 100.0;      // degrees
+    if (std::fabs(error) > klemTolerance) {
+        double v = std::clamp(error * klemKp, -klemMaxVelocity, klemMaxVelocity);
+        if (std::fabs(v) < klemMinVelocity) v = (v > 0) ? klemMinVelocity : -klemMinVelocity;
+        Klem.move_velocity((int)v);
+    } else {
+        Klem.move_velocity(0);                    // brake mode hold keeps it there
+    }
 }

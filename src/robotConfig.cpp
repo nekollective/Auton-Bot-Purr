@@ -3,12 +3,6 @@
 #include "pros/adi.hpp"
 #include "pros/motors.hpp"
 
-pros::Motor L1(19, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor L2(-20, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor R1(17, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor R2(-18, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-
-
 // left motor group
 pros::MotorGroup left_motor_group({19, -20});
 // right motor group
@@ -20,7 +14,7 @@ pros::adi::Pneumatics RollerToggle1('B', false);
 // MOTORS
 pros::MotorGroup Cascade({12,-1}, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
 pros::Motor Intake(13, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor Klem(3, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor Klem(-3, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
 pros::Motor Roller(-2, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
 
 
@@ -37,7 +31,7 @@ lemlib::Drivetrain drivetrain(&left_motor_group, // left motor group
 // imu
 pros::Imu imu(11);
 // Rotation sensor klem
-pros::Rotation klem(4);
+pros::Rotation klem_rotation(4);
 // horizontal tracking wheel encoder
 pros::Rotation horizontal_encoder(14);
 // vertical tracking wheel encoder

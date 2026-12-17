@@ -6,7 +6,7 @@
 
 void driveTestAuton() {
   chassis.setPose(0, 0, 0);
-  chassis.moveToPose(0, 10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
+  chassis.moveToPose(0, 20, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
 }
 
 void printTemp() {
@@ -21,7 +21,6 @@ void printTemp() {
     pros::delay(500);
     }
 }
-
 
 void skillsPinAuton() {
   chassis.setPose(0, 0, 0);
@@ -54,7 +53,6 @@ void testAuton() {
 
 }
 
-
 void redNear() {
     chassis.setPose(0, 0, 0);
   chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
@@ -62,8 +60,9 @@ void redNear() {
   chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127., .minSpeed = 120}, false);
   chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minSpeed = 120}, false);
   chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
- // 1: hit the yellow bar twice (the robot starts with its front against the bar)
-  
+
+  // 1: hit the yellow bar twice (the robot starts with its front against the bar)
+
   /*  2: to the red goal 
   chassis.moveToPose(11.4, 9.9, 49, 2000);
   chassis.waitUntilDone();
@@ -90,6 +89,7 @@ void redNear() {
   //  5: to the red zone in the bottom-left corner 
   chassis.moveToPose(48.0, 1.0, 124, 2000);
   chassis.waitUntilDone(); */
+
 }
 
 void redFar() {}

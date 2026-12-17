@@ -42,6 +42,7 @@ void initialize() {
     chassis.calibrate();
 	pros::delay(5000);
 	pros::lcd::clear_line(3);
+	klemReset();
 	displayControlsSelector();
 }
 /**
@@ -218,13 +219,13 @@ void toon(){
 
 	// KLEM PRESETS //
 	klemTick(controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B));
-	}
 
 	// ROLLER TOGGLE //
 	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
 		RollerToggle1.toggle();
 	}
 }
+
 
 /**
  * Runs the operator control code. This function will be started in its own task
