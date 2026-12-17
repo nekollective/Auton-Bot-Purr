@@ -6,11 +6,8 @@
 
 extern pros::Motor L1;
 extern pros::Motor L2;
-extern pros::Motor L3;
 extern pros::Motor R1;
 extern pros::Motor R2;
-extern pros::Motor R3;
-
 //DRIVETRAIN
 extern pros::MotorGroup left_motor_group;
 extern pros::MotorGroup right_motor_group;
@@ -18,13 +15,14 @@ extern lemlib::Chassis chassis;
 extern lemlib::Drivetrain drivetrain;
 
 //MOTORS
-extern pros::Motor Cascade;
-extern pros::MotorGroup Intake;
+extern pros::MotorGroup Cascade;
+extern pros::Motor Intake;
 extern pros::Motor Klem;
-extern pros::MotorGroup IntakeV;
+extern pros::Motor Roller;
 
 // SENSORS
 extern pros::Imu imu;
+extern pros::Rotation klem;
 extern pros::Rotation horizontal_encoder;
 extern pros::Rotation vertical_encoder;
 extern lemlib::TrackingWheel horizontal_tracking_wheel;

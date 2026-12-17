@@ -6,11 +6,7 @@
 
 void driveTestAuton() {
   chassis.setPose(0, 0, 0);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
-  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127., .minspeed = 120}, false);
-  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
+  chassis.moveToPose(0, 10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
 }
 
 void printTemp() {
@@ -30,43 +26,44 @@ void printTemp() {
 void skillsPinAuton() {
   chassis.setPose(0, 0, 0);
 
-  // 1: lift the pin up
+  // 1: lift the flap
   KlemToggle1.extend();
   pros::delay(500);
 
-  // 2: intake the pin
-  IntakeV.move_velocity(-600);
+  // 2: pull the pin
+  Intake.move_velocity(-600);
   Klem.move_velocity(-600);
-  pros::delay(1000);
-  IntakeV.move_velocity(0);
+  pros::delay(200);
+  Intake.move_velocity(0);
   Klem.move_velocity(0);
 
-  // 3: drive backwards 10 inches
+  // 3: drive backwards to hit the thingamajig
   chassis.moveToPose(0, -10, 0, 2000, {.forwards = false}, false);
 
-  // 4: outtake the pin
-  IntakeV.move_velocity(600);
+  // 4: drop the pin
+  Intake.move_velocity(600);
   Klem.move_velocity(600);
-  pros::delay(800);
-  IntakeV.move_velocity(0);
+  pros::delay(300);
+  Intake.move_velocity(0);
   Klem.move_velocity(0);
 }
 
 void testAuton() {
   chassis.setPose(0, 0, 0);
-  
+  chassis.moveToPose(0, 10, 0, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 120}, false);
+
 }
 
 
 void redNear() {
-  chassis.setPose(0, 0, 0);
+    chassis.setPose(0, 0, 0);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minSpeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127., .minSpeed = 120}, false);
+  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minSpeed = 120}, false);
+  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minSpeed = 120}, false);
  // 1: hit the yellow bar twice (the robot starts with its front against the bar)
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
-  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127., .minspeed = 120}, false);
-  chassis.moveToPose(0, 10.5, 0, 2000, {.maxSpeed = 127, .minspeed = 120}, false);
-  chassis.moveToPose(0, -10, 0, 2000, {.forwards = false, .maxSpeed = 127, .minspeed = 120}, false);
-  }
+  
   /*  2: to the red goal 
   chassis.moveToPose(11.4, 9.9, 49, 2000);
   chassis.waitUntilDone();

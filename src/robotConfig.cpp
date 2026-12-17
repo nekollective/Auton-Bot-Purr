@@ -3,26 +3,25 @@
 #include "pros/adi.hpp"
 #include "pros/motors.hpp"
 
-pros::Motor L1(5, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor L2(6, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor L3(7, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor R1(8, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor R2(9, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor R3(10, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor L1(19, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor L2(-20, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor R1(17, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor R2(-18, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+
 
 // left motor group
-pros::MotorGroup left_motor_group({-13, -12, 11});
+pros::MotorGroup left_motor_group({19, -20});
 // right motor group
-pros::MotorGroup right_motor_group({3, 2, -1});
+pros::MotorGroup right_motor_group({-17, 18});
 
 pros::adi::Pneumatics KlemToggle1('A', false);
 pros::adi::Pneumatics RollerToggle1('B', false);
 
 // MOTORS
-pros::Motor Cascade(16, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::MotorGroup IntakeV({1, -18, 14}, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::Motor Klem(19, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
-pros::MotorGroup Intake({18, -14}, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::MotorGroup Cascade({12,-1}, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor Intake(13, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor Klem(3, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
+pros::Motor Roller(-2, pros::MotorGears::blue, pros::MotorEncoderUnits::degrees);
 
 
 // drivetrain settings
@@ -36,11 +35,13 @@ lemlib::Drivetrain drivetrain(&left_motor_group, // left motor group
 
 
 // imu
-pros::Imu imu(5);
+pros::Imu imu(11);
+// Rotation sensor klem
+pros::Rotation klem(4);
 // horizontal tracking wheel encoder
-pros::Rotation horizontal_encoder(10);
+pros::Rotation horizontal_encoder(14);
 // vertical tracking wheel encoder
-pros::Rotation vertical_encoder(6);
+pros::Rotation vertical_encoder(15);
 // horizontal tracking wheel
 lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, lemlib::Omniwheel::NEW_2, -3);
 // vertical tracking wheel

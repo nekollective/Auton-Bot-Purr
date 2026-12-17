@@ -3,9 +3,12 @@
 #include "pros/misc.h"
 #include "robotConfig.h"
 #include "autons.h"
+#include "klemOrientation.h"
 #include "autonSelector.h"
 #include "controlSelector.h"
 #include <cmath>
+
+
 /**
  * A callback function for LLEMU's center button.
  *
@@ -131,20 +134,20 @@ void warre(){
 
 	// INTAKE //
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) && !KlemToggle1.is_extended()) {
-		IntakeV.move_velocity(-600);
-		Klem.move_velocity(-600);
+		Intake.move_velocity(600);
+		Roller.move_velocity(600);
 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2) && !KlemToggle1.is_extended()) {
-		IntakeV.move_velocity(600);
-		Klem.move_velocity(600);
+		Intake.move_velocity(-600);
+		Roller.move_velocity(-600);
 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-		Klem.move_velocity(-600);
-		IntakeV.move_velocity(0);
+		Roller.move_velocity(-600);
+		Intake.move_velocity(0);
 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-		Klem.move_velocity(600);
-		IntakeV.move_velocity(0);
+		Roller.move_velocity(600);
+		Intake.move_velocity(0);
 	} else {
-		Klem.move_velocity(0);
-		IntakeV.move_velocity(0);
+		Roller.move_velocity(0);
+		Intake.move_velocity(0);
 	}
 
 	// CASCADE // 
@@ -186,21 +189,23 @@ void toon(){
 
 	// INTAKE //
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) && !KlemToggle1.is_extended()) {
-		IntakeV.move_velocity(-600);
-		Klem.move_velocity(-600);
+		Intake.move_velocity(600);
+		Roller.move_velocity(600);
 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) && !KlemToggle1.is_extended()) {
-		IntakeV.move_velocity(600);
-		Klem.move_velocity(600);
+		Intake.move_velocity(-600);
+		Roller.move_velocity(-600);
 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-		Klem.move_velocity(-600);
-		IntakeV.move_velocity(0);
+		Roller.move_velocity(-600);
+		Intake.move_velocity(0);
 	} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-		Klem.move_velocity(600);
-		IntakeV.move_velocity(0);
+		Roller.move_velocity(600);
+		Intake.move_velocity(0);
 	} else {
-		Klem.move_velocity(0);
-		IntakeV.move_velocity(0);
+		Roller.move_velocity(0);
+		Intake.move_velocity(0);
 	}
+
+
 
 	// CASCADE // 
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
@@ -211,16 +216,14 @@ void toon(){
 		Cascade.move_velocity(0);
 	}
 
-	// KLEM TOGGLE //
-	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-		KlemToggle1.toggle();
+	// KLEM PRESETS //
+	klemTick(controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B));
+	}
 
 	// ROLLER TOGGLE //
 	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
 		RollerToggle1.toggle();
 	}
-	}
-
 }
 
 /**
