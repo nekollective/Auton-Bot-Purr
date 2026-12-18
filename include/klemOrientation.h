@@ -1,4 +1,4 @@
 #pragma once
 
-void klemReset();                 
+void klemReset();
 void klemTick(bool bPressed);     

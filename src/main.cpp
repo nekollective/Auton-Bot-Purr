@@ -160,9 +160,8 @@ void warre(){
 		Cascade.move_velocity(0);
 	}
 
-	// KLEM TOGGLE //
-	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-		KlemToggle1.toggle();
+	// KLEM CYCLE //
+	klemTick(controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B));
 
 	// ROLLER TOGGLE //
 	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
@@ -217,7 +216,7 @@ void toon(){
 		Cascade.move_velocity(0);
 	}
 
-	// KLEM PRESETS //
+	// KLEM CYCLE //
 	klemTick(controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B));
 
 	// ROLLER TOGGLE //
