@@ -38,7 +38,7 @@ void klemTick(bool bPressed) {
     if (std::fabs(error) > klemTolerance) {                       // error is outside the tolerance, drive the klem to the target position
         double v = std::clamp(error * klemKp, -klemMaxVelocity, klemMaxVelocity);               // rpm within the max velocity range
         if (std::fabs(v) < klemMinVelocity) v = (v > 0) ? klemMinVelocity : -klemMinVelocity;   // ensure a minimum velocity
-        Klem.move_velocity((int)v);                              // drive the klem to the target position 
+        Klem.move_velocity((int)v);                       c       // drive the klem to the target position 
     } else {
         Klem.move_velocity(0);                                  // brake mode hold keeps it there
     }
